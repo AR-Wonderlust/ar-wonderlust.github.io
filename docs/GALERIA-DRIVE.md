@@ -34,7 +34,11 @@ La respuesta debe tener `items` con los archivos publicados. Si la lista está v
 
 ## Presentación
 
-La portada muestra **solo videos por defecto**: hasta tres distintos simultáneos en escritorio y uno en pantallas de hasta 700 px. En escritorio se conserva el encuadre completo; en móvil el paisaje ocupa la portada con recorte para llenar la pantalla. Si hay uno o dos videos, se muestran solo esos. Los filtros eligen región; archivos de la raíz aparecen en Todos.
+La portada muestra **solo videos por defecto**: hasta tres distintos simultáneos en escritorio y uno en pantallas de hasta 700 px. El marco se adapta a la proporción original de cada archivo, conservando completos los textos, logos y paisajes. Si hay uno o dos videos, se muestran solo esos. Los filtros eligen región; archivos de la raíz aparecen en Todos.
+
+En escritorio, las tarjetas comparten una altura y reciben un ancho proporcional a su formato. La altura máxima es de 720 píxeles CSS; cuando hay pocos archivos verticales, la fila se centra con su ancho real. En móvil se adapta el alto al archivo y los filtros y controles quedan fuera de la imagen: un cuadrado se ve completo y un vertical ocupa un marco vertical. El tamaño se recalcula al cargar las dimensiones y al cambiar el ancho de la pantalla. Las bandas que estén grabadas dentro del propio archivo no se pueden quitar con este ajuste.
+
+Para preparar nuevos materiales, se recomienda **1080 × 1920 px (9:16)** en vertical, **1080 × 1080 px (1:1)** para flyers cuadrados o **1920 × 1080 px (16:9)** en horizontal. Rediseñar el contenido dentro del lienzo elegido, sin estirarlo. El tamaño de exportación no es el tamaño fijo del bloque: la web se adapta a cada pantalla. Ampliar un archivo pequeño no recupera detalle que no tenga el original.
 
 Los videos se reproducen sin sonido, en bucle y en línea. Se pausan fuera de pantalla, al ocultar la pestaña o mediante el botón Pausar. Con preferencia de movimiento reducido o ahorro de datos, se inicia pausado: estas preferencias no se interpretan como mala conexión ni activan fotos. Si el navegador bloquea la reproducción automática, se ofrece Reproducir.
 

@@ -149,3 +149,20 @@ header .brand-with-logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
 
 /* Keep gallery states legible without loading landscape photos in video mode. */
 .media-stage .media-empty{align-self:center;position:relative;z-index:1;width:100%;padding:32px;text-align:center;color:#f0eade;font-size:16px;line-height:1.6}
+
+/* Give each file a frame with its own proportions, including square flyers. */
+.hero-gallery .media-stage{max-width:100%;margin-inline:auto}
+.media-stage figure{flex:var(--media-aspect,.5625) 1 0%;overflow:hidden}
+.hero-gallery .media-stage video,.hero-gallery .media-stage img{object-fit:contain}
+@media(max-width:700px){
+ .hero.has-gallery{height:auto;min-height:0}
+ .hero.has-gallery>.wrap{height:auto}
+ .hero.has-gallery .hero-grid{position:relative;inset:auto}
+ .hero.has-gallery .hero-copy>.eyebrow{position:static;display:block;padding:22px 12px 16px}
+ .hero-gallery{position:relative;inset:auto;padding-bottom:84px}
+ .hero-gallery .gallery-filters{position:static;margin:0 12px 14px}
+ .hero-gallery .media-stage{position:relative;inset:auto;height:auto;aspect-ratio:9/16;max-height:none}
+ .hero-gallery .media-stage:after{display:none}
+ .hero-gallery .media-stage figcaption{bottom:12px;left:12px}
+ .hero-gallery .media-controls{position:static;margin:14px 12px 0}
+}

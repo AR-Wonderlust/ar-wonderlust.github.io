@@ -17,6 +17,7 @@
  const LOW_DOWNLINK = 0.35, STALL_MS = 12000, START_MS = 25000;
  const ROTATE_MS = 18000, RECOVER_MS = 15000, SLOW_WINDOW_MS = 60000;
  const failed = new Set(), slowClips = new Map();
+ const mediaAspects = new Map();
  let items = [], cards = [], region = 'all', mode = 'video', modeReason = '';
  let paused = reduced.matches || !!connection?.saveData;
  let visible = !('IntersectionObserver' in window), loading = false, catalogFailed = false;
@@ -39,6 +40,30 @@
    const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]];
   }
   return list;
+ }
+ function fitMediaCards() {
+  if (!cards.length) {
+   stage.style.removeProperty('width'); stage.style.removeProperty('height');
+   return;
+  }
+  // Size the row from its parent, never from the row we may have narrowed.
+  const available = section.clientWidth, gaps = 8 * (cards.length - 1);
+  const totalAspect = cards.reduce((sum, card) => sum + card.aspect, 0);
+  if (available <= gaps || !Number.isFinite(totalAspect) || totalAspect <= 0) return;
+  const naturalHeight = (available - gaps) / totalAspect;
+  const height = small.matches ? naturalHeight : Math.min(naturalHeight, 720);
+  stage.style.width = (height * totalAspect + gaps) + 'px';
+  stage.style.height = height + 'px';
+  cards.forEach(card => card.figure.style.setProperty('--media-aspect', String(card.aspect)));
+ }
+ function readMediaAspect(card) {
+  if (!card.active) return;
+  const width = card.media.videoWidth || card.media.naturalWidth;
+  const height = card.media.videoHeight || card.media.naturalHeight;
+  if (!(width > 0 && height > 0)) return;
+  card.aspect = width / height;
+  mediaAspects.set(card.item.url, card.aspect);
+  fitMediaCards();
  }
  function emptyMessage() {
   if (loading) return mode === 'image' ? 'Cargando paisajes de Jujuy…' : 'Cargando videos de Jujuy…';
@@ -82,7 +107,7 @@
    card.media.load();
   } else card.media.removeAttribute('src');
  }
- function clearCards() { cards.forEach(release); cards = []; stage.replaceChildren(); }
+ function clearCards() { cards.forEach(release); cards = []; stage.replaceChildren(); fitMediaCards(); }
  function playCard(card) {
   if (!card.active || card.item.kind !== 'video' || card.blocked || card.requested) return;
   card.requested = true; card.requestedAt = performance.now();
@@ -108,7 +133,7 @@
   const media = document.createElement(item.kind === 'video' ? 'video' : 'img');
   const caption = document.createElement('figcaption');
   const label = labels[item.region]; caption.textContent = label;
-  const card = {item, figure, media, active: true, blocked: false, requested: false,
+  const card = {item, figure, media, aspect: mediaAspects.get(item.url) || 9 / 16, active: true, blocked: false, requested: false,
    playToken: 0, requestedAt: 0, waitSince: 0, hasData: false, hasPlayed: false, lastPosition: 0};
   if (item.kind === 'video') {
    media.muted = true; media.defaultMuted = true; media.loop = true; media.playsInline = true;
@@ -126,6 +151,8 @@
    media.addEventListener('seeking', () => { card.waitSince = 0; });
    media.addEventListener('pause', () => { card.waitSince = 0; });
   } else { media.alt = 'Paisajes de ' + label; media.loading = 'lazy'; media.decoding = 'async'; }
+  media.addEventListener(item.kind === 'video' ? 'loadedmetadata' : 'load', () => readMediaAspect(card));
+  if (item.kind === 'video') media.addEventListener('resize', () => readMediaAspect(card));
   media.addEventListener('error', () => unavailable(card));
   figure.append(media, caption); stage.append(figure); cards.push(card);
   media.src = api + item.url;
@@ -138,6 +165,7 @@
   cards = cards.filter(c => c !== card); card.figure.remove();
   const replacement = shuffle(pool().filter(i => !cards.some(c => c.item.url === i.url)))[0];
   if (replacement) createCard(replacement);
+  fitMediaCards();
   showEmpty(); syncPlayback();
  }
  function render() {
@@ -145,6 +173,7 @@
   section.dataset.mode = mode;
   section.setAttribute('aria-label', mode === 'video' ? 'Videos de Jujuy' : 'Fotos de Jujuy');
   shuffle(pool()).slice(0, small.matches ? 1 : 3).forEach(createCard);
+  fitMediaCards();
   showEmpty(); syncPlayback();
  }
  function setMode(value, reason = '') {
@@ -236,6 +265,14 @@
   render();
  }));
  small.addEventListener('change', render);
+ if ('ResizeObserver' in window) {
+  let previousWidth = -1;
+  new ResizeObserver(entries => {
+   const width = entries[0].contentRect.width;
+   if (Math.abs(width - previousWidth) < 0.5) return;
+   previousWidth = width; fitMediaCards();
+  }).observe(section);
+ } else window.addEventListener('resize', fitMediaCards);
  reduced.addEventListener('change', () => { paused = reduced.matches; syncPlayback(); });
  document.addEventListener('visibilitychange', syncPlayback);
  connection?.addEventListener?.('change', networkChanged);
