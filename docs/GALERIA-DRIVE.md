@@ -34,9 +34,21 @@ La respuesta debe tener `items` con los archivos publicados. Si la lista está v
 
 ## Presentación
 
-Nueva sección bajo los servicios: hasta tres archivos distintos simultáneos en una superficie 16:9; en pantallas de hasta 700 px, uno en una superficie vertical. Se conserva la imagen completa sin recortes. Si hay uno o dos archivos, se muestran solo esos. Selección aleatoria cada 18 segundos y mediante Ver otros paisajes; puede repetirse un archivo entre selecciones sucesivas. Los filtros eligen región; archivos de la raíz aparecen en Todos.
+La portada muestra **solo videos por defecto**: hasta tres distintos simultáneos en escritorio y uno en pantallas de hasta 700 px. En escritorio se conserva el encuadre completo; en móvil el paisaje ocupa la portada con recorte para llenar la pantalla. Si hay uno o dos videos, se muestran solo esos. Los filtros eligen región; archivos de la raíz aparecen en Todos.
 
-Videos sin sonido, en bucle, con reproducción en línea. Pausa manual; pausa fuera de pantalla y con pestaña oculta. Con preferencia de movimiento reducido o ahorro de datos, se inicia pausado. Si el navegador bloquea la reproducción automática, tocar Reproducir. El chat y las fotos de fondo originales siguen disponibles si la galería falla o aún no se instaló el servidor.
+Los videos se reproducen sin sonido, en bucle y en línea. Se pausan fuera de pantalla, al ocultar la pestaña o mediante el botón Pausar. Con preferencia de movimiento reducido o ahorro de datos, se inicia pausado: estas preferencias no se interpretan como mala conexión ni activan fotos. Si el navegador bloquea la reproducción automática, se ofrece Reproducir.
+
+La selección cambia cada 18 segundos si hay más archivos disponibles, los videos ya reprodujeron y no están esperando datos. Ver otros paisajes permite adelantar el cambio. Puede repetirse un archivo entre selecciones. Una foto de fondo no se descarga ni se muestra durante el modo video.
+
+### Fotos únicamente para una conexión muy lenta
+
+Cuando el navegador expone `NetworkInformation`, se activa el modo fotos si informa `slow-2g`, `2g` o un `downlink` finito, positivo y de hasta **0,35 Mbps**. `3g`, un RTT alto aislado, un celular o la ausencia de esta API no activan fotos por sí solos. Sin información de conexión, se empieza con videos.
+
+Como comprobación adicional, dos videos distintos deben acumular cada uno **12 segundos continuos sin poder reproducir por falta de datos**, dentro de una ventana de 60 segundos, para pasar a fotos. Se cuenta únicamente con datos válidos ya recibidos, reproducción solicitada, galería visible y pestaña activa. No se cuentan pausas, búsqueda de posición, bloqueo de autoplay ni errores del archivo. Si un único video se detiene, primero se prueba otro. Cuando solo queda un video utilizable en la región, se exige una espera continua más larga de **24 segundos**, también después de recibir datos válidos, antes de activar fotos. Estos umbrales son heurísticas conservadoras de la capacidad de reproducción, no una medición exacta ni una prueba de que el problema esté en la conexión del visitante.
+
+En modo fotos se liberan las fuentes de todos los videos mediante pausa, retirada de `src` y `load()`, para detener las descargas. **Probar videos** permite reintentarlo en cualquier momento. Si el navegador informa un cambio hacia una conexión favorable durante 15 segundos, se vuelve automáticamente a videos. Sin esa información, el reintento es manual. No se guarda esta decisión de forma permanente.
+
+Un archivo ausente, un codec incompatible, un error HTTP o un bloqueo de reproducción automática **no activan fotos**. Los archivos que fallan se omiten durante esa visita y se prueba otro del mismo tipo y región. Si una fuente no entrega datos válidos en 25 segundos se salta sin diagnosticar conexión lenta. Si se agotan los archivos o falla el catálogo, se muestra un estado de indisponibilidad con Reintentar. El chat continúa disponible; el fallo de la galería no activa automáticamente fotografías.
 
 ## Funcionamiento y límites
 

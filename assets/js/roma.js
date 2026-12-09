@@ -13,7 +13,7 @@ function credit(r) {
  const l=document.createElement('a');l.href=`https://creativecommons.org/licenses/by-sa/${r[3]}/`;l.textContent=`CC BY-SA ${r[3]}`;span.append(l);return span;
 }
 Object.values(regions).forEach(r=>{const p=document.createElement('p');p.append(credit(r));$('#credits').append(p)});
-function selectRegion(key){const r=regions[key];$('#landscape').src='https://upload.wikimedia.org/wikipedia/commons/'+r[1];$('#landscape').alt=r[0];$('#photo-credit').replaceChildren(credit(r));document.querySelectorAll('[data-region]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.region===key)));}
+function selectRegion(key){const r=regions[key],landscape=$('#landscape');landscape.dataset.src='https://upload.wikimedia.org/wikipedia/commons/'+r[1];if(!landscape.hidden)landscape.src=landscape.dataset.src;landscape.alt=r[0];$('#photo-credit').replaceChildren(credit(r));document.querySelectorAll('[data-region]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.region===key)));}
 selectRegion('quebrada');
 document.querySelectorAll('[data-region]').forEach(b=>b.addEventListener('click',()=>selectRegion(b.dataset.region)));
 $('.menu-button').addEventListener('click',e=>{const open=$('#navigation').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(open));});
