@@ -1,0 +1,55 @@
+# Página de enlaces de Agencia ROMA
+# Para editar: cambiá el texto o la URL, y usá visible: false para ocultar un enlace.
+# El orden de esta lista es el orden en que aparecen en la página.
+
+links:
+  - title: "Carnaval de Jujuy 2027"
+    description: "Salida grupal desde Córdoba · 4 o 5 de febrero"
+    icon: "🎭"
+    url: "https://wa.me/5493885383215?text=Hola%20ROMA%2C%20quiero%20consultar%20por%20el%20viaje%20al%20Carnaval%20de%20Jujuy%202027."
+    style: "featured"
+    visible: true
+
+  - title: "Consultas y reservas por WhatsApp"
+    description: "Te ayudamos a organizar tu viaje al Norte"
+    icon: "✆"
+    url: "https://wa.me/5493885383215?text=Hola%20ROMA%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios."
+    style: "standard"
+    visible: true
+
+  - title: "Excursiones y experiencias en Jujuy"
+    description: "Quebrada, Puna, Yungas y Valles"
+    icon: "⛰"
+    url: "https://romanomad.travel/"
+    style: "standard"
+    visible: true
+
+  - title: "Alojamiento en Yala y El Carmen"
+    description: "Casa ROMA y Apartamentos Dique La Ciénaga"
+    icon: "⌂"
+    url: "https://wa.me/5493885383215?text=Hola%20ROMA%2C%20quiero%20consultar%20por%20alojamiento%20en%20Yala%20o%20El%20Carmen."
+    style: "standard"
+    visible: true
+
+# Redes sociales: se muestran como accesos compactos al pie.
+social:
+  - title: "Instagram"
+    icon: "◎"
+    url: "https://www.instagram.com/romaturismo/"
+    visible: true
+  - title: "TikTok"
+    icon: "♪"
+    url: "https://www.tiktok.com/@romaturismo"
+    visible: true
+  - title: "YouTube"
+    icon: "▶"
+    url: "https://www.youtube.com/@RomaTurismo-83164"
+    visible: true
+  - title: "Facebook"
+    icon: "f"
+    url: "https://www.facebook.com/romaviajeyturismo"
+    visible: true
+  - title: "X"
+    icon: "𝕏"
+    url: "https://x.com/somosromatur"
+    visible: true
