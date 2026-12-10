@@ -20,7 +20,7 @@ links:
   - title: "Excursiones y experiencias en Jujuy"
     description: "Quebrada, Puna, Yungas y Valles"
     icon: "⛰"
-    url: "https://romanomad.travel/"
+    url: "https://ar-wonderlust.github.io/"
     style: "standard"
     visible: true
 
@@ -35,7 +35,7 @@ links:
 social:
   - title: "Instagram"
     icon: "◎"
-    url: "https://www.instagram.com/romaturismo/"
+    url: "https://www.instagram.com/somosromaturismo/"
     visible: true
   - title: "TikTok"
     icon: "♪"
@@ -47,7 +47,7 @@ social:
     visible: true
   - title: "Facebook"
     icon: "f"
-    url: "https://www.facebook.com/romaviajeyturismo"
+    url: "https://web.facebook.com/somosromaturismo/"
     visible: true
   - title: "X"
     icon: "𝕏"
